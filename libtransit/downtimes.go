@@ -38,10 +38,10 @@ func AddDowntime(
 	if hv, ok := h.Value().(*transit.Downtimes); ok {
 		hv.BizHostServiceInDowntimes = append(hv.BizHostServiceInDowntimes,
 			transit.Downtime{
-				EntityType:             C.GoString(entityType),
-				EntityName:             C.GoString(entityName),
-				HostName:               C.GoString(hostName),
-				ServiceDescription:     C.GoString(serviceDesc),
+				EntityType:             goString(entityType),
+				EntityName:             goString(entityName),
+				HostName:               goString(hostName),
+				ServiceDescription:     goString(serviceDesc),
 				ScheduledDowntimeDepth: int(scheduledDepth),
 			})
 	}
@@ -74,19 +74,19 @@ func ExtendDowntimesRequest(
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(*transit.DowntimesRequest); ok {
 		if hostName != nil {
-			hv.HostNames = append(hv.HostNames, C.GoString(hostName))
+			hv.HostNames = append(hv.HostNames, goString(hostName))
 			hv.SetHosts = true
 		}
 		if hostGroup != nil {
-			hv.HostGroupNames = append(hv.HostGroupNames, C.GoString(hostGroup))
+			hv.HostGroupNames = append(hv.HostGroupNames, goString(hostGroup))
 			hv.SetHosts = true
 		}
 		if serviceDesc != nil {
-			hv.ServiceDescriptions = append(hv.ServiceDescriptions, C.GoString(serviceDesc))
+			hv.ServiceDescriptions = append(hv.ServiceDescriptions, goString(serviceDesc))
 			hv.SetServices = true
 		}
 		if serviceGroup != nil {
-			hv.ServiceGroupCategoryNames = append(hv.ServiceGroupCategoryNames, C.GoString(serviceGroup))
+			hv.ServiceGroupCategoryNames = append(hv.ServiceGroupCategoryNames, goString(serviceGroup))
 			hv.SetServices = true
 		}
 	}
