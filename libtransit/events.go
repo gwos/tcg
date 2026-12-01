@@ -23,9 +23,9 @@ func CreateEvent(
 	sec, nsec C.longlong,
 ) C.uintptr_t {
 	p := new(transit.GroundworkEvent)
-	p.AppType = C.GoString(appType)
-	p.Host = C.GoString(host)
-	p.MonitorStatus = C.GoString(monStatus)
+	p.AppType = goString(appType)
+	p.Host = goString(host)
+	p.MonitorStatus = goString(monStatus)
 	p.ReportDate = transit.NewTimestamp()
 	p.ReportDate.Time = time.Unix(int64(sec), int64(nsec)).UTC()
 	return C.uintptr_t(cgo.NewHandle(p))
@@ -60,7 +60,7 @@ func SetEventAttrs(target C.uintptr_t,
 ) {
 	attr := func(k *string, v *C.cchar_t) {
 		if v != nil {
-			*k = C.GoString(v)
+			*k = goString(v)
 		}
 	}
 	h := cgo.Handle(target)
@@ -161,11 +161,11 @@ func AddEventAck(
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(*transit.GroundworkEventsAckRequest); ok {
 		p := new(transit.GroundworkEventAck)
-		p.AppType = C.GoString(appType)
-		p.Host = C.GoString(host)
-		p.Service = C.GoString(service)
-		p.AcknowledgedBy = C.GoString(ackBy)
-		p.AcknowledgeComment = C.GoString(ackComment)
+		p.AppType = goString(appType)
+		p.Host = goString(host)
+		p.Service = goString(service)
+		p.AcknowledgedBy = goString(ackBy)
+		p.AcknowledgeComment = goString(ackComment)
 		hv.Acks = append(hv.Acks, *p)
 	}
 }
@@ -190,9 +190,9 @@ func AddEventUnack(
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(*transit.GroundworkEventsUnackRequest); ok {
 		p := new(transit.GroundworkEventUnack)
-		p.AppType = C.GoString(appType)
-		p.Host = C.GoString(host)
-		p.Service = C.GoString(service)
+		p.AppType = goString(appType)
+		p.Host = goString(host)
+		p.Service = goString(service)
 		hv.Unacks = append(hv.Unacks, *p)
 	}
 }
