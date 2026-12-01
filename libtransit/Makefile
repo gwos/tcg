@@ -38,13 +38,13 @@ run_examples: examples
 examples	: libtransit.so libtransit.h sdktransit.h ./examples/c/*.c
 	${CC} ${CFLAGS} -o example_dl.run ./examples/c/example_dl.c -ldl
 
-# Build header with constants definitions. Emitted as sdktransit.h (via hgen's
-# --out-prefix) to avoid colliding with the gotocjson-generated build/transit.h.
-sdktransit.h	: ../sdk/transit/*.go
+# Build header with constants definitions, emitted as sdktransit.h via hgen's --out-prefix.
+sdktransit.h	: ../sdk/transit/*.go ./tools/hgen/*.go
 	go run ./tools/hgen/ --folders ../sdk/transit --out-prefix sdk
 
-# Build shared lib with build info
-libtransit.h libtransit.so	: ../*/*.go ../*/*/*.go
+# Build shared lib with build info.  go build writes both files, and the grouped
+# target (&:, GNU make 4.3 or later) makes a parallel build run it only once.
+libtransit.h libtransit.so	&: ../*/*.go ../*/*/*.go
 	go build \
 		-ldflags "-X 'github.com/gwos/tcg/config.buildTag=${BUILD_TAG}' \
 			-X 'github.com/gwos/tcg/config.buildTime=${BUILD_TIME}'" \
