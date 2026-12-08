@@ -26,7 +26,7 @@ FROM ${GOLANG_DEBIAN} AS build-libtransit-tests
 RUN set -eux ;\
     apt-get update -y ;\
     DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
-        libjansson-dev libmcrypt-dev ;\
+        libmcrypt-dev ;\
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /go/src/
@@ -96,16 +96,6 @@ RUN set -eux ;\
 # target for Nagios build
 FROM scratch AS dist
 COPY --from=build-libtransit-tests /go/src/dist /dist
-COPY --from=build-libtransit-tests /go/src/build/libtransitjson.so /dist/
-COPY --from=build-libtransit-tests /go/src/gotocjson/_c_code/convert_go_to_c.h /dist/
-COPY --from=build-libtransit-tests /go/src/build/generic_datatypes.h /dist/
-COPY --from=build-libtransit-tests /go/src/build/time.h /dist/
-COPY --from=build-libtransit-tests /go/src/build/milliseconds.h /dist/
-# Ship the gotocjson-generated build/transit.h as dist/transit.h: it defines
-# the transit_* types and make_empty_*/free_* helpers the DataGeyser C code
-# consumes. The libtransit constants header is shipped separately as
-# sdktransit.h (see the dist/ copy above), so there is no name collision.
-COPY --from=build-libtransit-tests /go/src/build/transit.h /dist/
 COPY --from=build /app /app
 
 ###############################################################################

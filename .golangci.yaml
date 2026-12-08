@@ -59,9 +59,7 @@ linters:
             - bin
             - var
             - tmp
-            - gotocjson
             - libtransit
-            - deprecated
             - connectors/nsca
             - connector/nsca/nsca
             - third_party$
@@ -85,9 +83,7 @@ formatters:
             - bin
             - var
             - tmp
-            - gotocjson
             - libtransit
-            - deprecated
             - connectors/nsca
             - connector/nsca/nsca
             - third_party$

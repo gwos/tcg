@@ -37,7 +37,7 @@ func CreateInventoryRequest() C.uintptr_t {
 //export CreateInventoryResource
 func CreateInventoryResource(name *C.cchar_t) C.uintptr_t {
 	p := new(transit.InventoryResource)
-	p.Name = C.GoString(name)
+	p.Name = goString(name)
 	p.Type = transit.ResourceTypeHost
 	p.Services = []transit.InventoryService{}
 	return C.uintptr_t(cgo.NewHandle(p))
@@ -49,7 +49,7 @@ func CreateInventoryResource(name *C.cchar_t) C.uintptr_t {
 //export CreateInventoryService
 func CreateInventoryService(name *C.cchar_t) C.uintptr_t {
 	p := new(transit.InventoryService)
-	p.Name = C.GoString(name)
+	p.Name = goString(name)
 	p.Type = transit.ResourceTypeService
 	return C.uintptr_t(cgo.NewHandle(p))
 }
@@ -60,7 +60,7 @@ func CreateInventoryService(name *C.cchar_t) C.uintptr_t {
 //export CreateMonitoredResource
 func CreateMonitoredResource(name *C.cchar_t) C.uintptr_t {
 	p := new(transit.MonitoredResource)
-	p.Name = C.GoString(name)
+	p.Name = goString(name)
 	p.Type = transit.ResourceTypeHost
 	p.Services = []transit.MonitoredService{}
 	return C.uintptr_t(cgo.NewHandle(p))
@@ -72,7 +72,7 @@ func CreateMonitoredResource(name *C.cchar_t) C.uintptr_t {
 //export CreateMonitoredService
 func CreateMonitoredService(name *C.cchar_t) C.uintptr_t {
 	p := new(transit.MonitoredService)
-	p.Name = C.GoString(name)
+	p.Name = goString(name)
 	p.Type = transit.ResourceTypeService
 	p.Metrics = []transit.TimeSeries{}
 	return C.uintptr_t(cgo.NewHandle(p))
@@ -84,8 +84,8 @@ func CreateMonitoredService(name *C.cchar_t) C.uintptr_t {
 //export CreateResourceGroup
 func CreateResourceGroup(name, grType *C.cchar_t) C.uintptr_t {
 	p := new(transit.ResourceGroup)
-	p.GroupName = C.GoString(name)
-	p.Type = transit.GroupType(C.GoString(grType))
+	p.GroupName = goString(name)
+	p.Type = transit.GroupType(goString(grType))
 	p.Resources = []transit.ResourceRef{}
 	return C.uintptr_t(cgo.NewHandle(p))
 }
@@ -107,8 +107,8 @@ func CreateResourcesWithServicesRequest() C.uintptr_t {
 //export CreateThresholdValue
 func CreateThresholdValue(lbl, sType *C.cchar_t) C.uintptr_t {
 	p := new(transit.ThresholdValue)
-	p.Label = C.GoString(lbl)
-	p.SampleType = transit.MetricSampleType(C.GoString(sType))
+	p.Label = goString(lbl)
+	p.SampleType = transit.MetricSampleType(goString(sType))
 	return C.uintptr_t(cgo.NewHandle(p))
 }
 
@@ -118,7 +118,7 @@ func CreateThresholdValue(lbl, sType *C.cchar_t) C.uintptr_t {
 //export CreateTimeSeries
 func CreateTimeSeries(name *C.cchar_t) C.uintptr_t {
 	p := new(transit.TimeSeries)
-	p.MetricName = C.GoString(name)
+	p.MetricName = goString(name)
 	return C.uintptr_t(cgo.NewHandle(p))
 }
 
@@ -230,8 +230,8 @@ func AddThresholdDouble(target C.uintptr_t, lbl, sType *C.cchar_t, value C.doubl
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ AddThreshold(transit.ThresholdValue) }); ok {
 		hv.AddThreshold(transit.ThresholdValue{
-			SampleType: transit.MetricSampleType(C.GoString(sType)),
-			Label:      C.GoString(lbl),
+			SampleType: transit.MetricSampleType(goString(sType)),
+			Label:      goString(lbl),
 			Value:      transit.NewTypedValue(float64(value)),
 		})
 	}
@@ -244,8 +244,8 @@ func AddThresholdInt(target C.uintptr_t, lbl, sType *C.cchar_t, value C.longlong
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ AddThreshold(transit.ThresholdValue) }); ok {
 		hv.AddThreshold(transit.ThresholdValue{
-			SampleType: transit.MetricSampleType(C.GoString(sType)),
-			Label:      C.GoString(lbl),
+			SampleType: transit.MetricSampleType(goString(sType)),
+			Label:      goString(lbl),
 			Value:      transit.NewTypedValue(int64(value)),
 		})
 	}
@@ -281,7 +281,7 @@ func CalcStatus(target C.uintptr_t) {
 func SetCategory(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetCategory(string) }); ok {
-		hv.SetCategory(C.GoString(value))
+		hv.SetCategory(goString(value))
 	}
 }
 
@@ -303,7 +303,7 @@ func SetContextTimestamp(target C.uintptr_t, sec, nsec C.longlong) {
 func SetContextToken(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetContext(transit.TracerContext) }); ok {
-		hv.SetContext(transit.TracerContext{TraceToken: C.GoString(value)})
+		hv.SetContext(transit.TracerContext{TraceToken: goString(value)})
 	}
 }
 
@@ -313,7 +313,7 @@ func SetContextToken(target C.uintptr_t, value *C.cchar_t) {
 func SetDescription(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetDescription(string) }); ok {
-		hv.SetDescription(C.GoString(value))
+		hv.SetDescription(goString(value))
 	}
 }
 
@@ -323,7 +323,7 @@ func SetDescription(target C.uintptr_t, value *C.cchar_t) {
 func SetDevice(target C.uintptr_t, value *C.char) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetDevice(string) }); ok {
-		hv.SetDevice(C.GoString(value))
+		hv.SetDevice(goString(value))
 	}
 }
 
@@ -357,7 +357,7 @@ func SetIntervalStart(target C.uintptr_t, sec, nsec C.longlong) {
 func SetLastPluginOutput(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetLastPluginOutput(string) }); ok {
-		hv.SetLastPluginOutput(C.GoString(value))
+		hv.SetLastPluginOutput(goString(value))
 	}
 }
 
@@ -391,7 +391,7 @@ func SetNextCheckTime(target C.uintptr_t, sec, nsec C.longlong) {
 func SetName(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetName(string) }); ok {
-		hv.SetName(C.GoString(value))
+		hv.SetName(goString(value))
 	}
 }
 
@@ -401,7 +401,7 @@ func SetName(target C.uintptr_t, value *C.cchar_t) {
 func SetOwner(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetOwner(string) }); ok {
-		hv.SetOwner(C.GoString(value))
+		hv.SetOwner(goString(value))
 	}
 }
 
@@ -411,7 +411,7 @@ func SetOwner(target C.uintptr_t, value *C.cchar_t) {
 func SetPropertyBool(target C.uintptr_t, key *C.cchar_t, value C.bool) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetProperty(string, any) }); ok {
-		hv.SetProperty(C.GoString(key), bool(value))
+		hv.SetProperty(goString(key), bool(value))
 	}
 }
 
@@ -421,7 +421,7 @@ func SetPropertyBool(target C.uintptr_t, key *C.cchar_t, value C.bool) {
 func SetPropertyDouble(target C.uintptr_t, key *C.cchar_t, value C.double) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetProperty(string, any) }); ok {
-		hv.SetProperty(C.GoString(key), float64(value))
+		hv.SetProperty(goString(key), float64(value))
 	}
 }
 
@@ -431,7 +431,7 @@ func SetPropertyDouble(target C.uintptr_t, key *C.cchar_t, value C.double) {
 func SetPropertyInt(target C.uintptr_t, key *C.cchar_t, value C.longlong) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetProperty(string, any) }); ok {
-		hv.SetProperty(C.GoString(key), int64(value))
+		hv.SetProperty(goString(key), int64(value))
 	}
 }
 
@@ -441,7 +441,7 @@ func SetPropertyInt(target C.uintptr_t, key *C.cchar_t, value C.longlong) {
 func SetPropertyStr(target C.uintptr_t, key, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetProperty(string, any) }); ok {
-		hv.SetProperty(C.GoString(key), C.GoString(value))
+		hv.SetProperty(goString(key), goString(value))
 	}
 }
 
@@ -451,7 +451,7 @@ func SetPropertyStr(target C.uintptr_t, key, value *C.cchar_t) {
 func SetPropertyTime(target C.uintptr_t, key *C.cchar_t, sec, nsec C.longlong) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetProperty(string, any) }); ok {
-		hv.SetProperty(C.GoString(key),
+		hv.SetProperty(goString(key),
 			transit.Timestamp{Time: time.Unix(int64(sec), int64(nsec)).UTC()})
 	}
 }
@@ -464,7 +464,7 @@ func SetSampleType(target C.uintptr_t, value *C.cchar_t) {
 	if hv, ok := h.Value().(interface {
 		SetSampleType(transit.MetricSampleType)
 	}); ok {
-		hv.SetSampleType(transit.MetricSampleType(C.GoString(value)))
+		hv.SetSampleType(transit.MetricSampleType(goString(value)))
 	}
 }
 
@@ -474,7 +474,7 @@ func SetSampleType(target C.uintptr_t, value *C.cchar_t) {
 func SetStatus(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetStatus(transit.MonitorStatus) }); ok {
-		hv.SetStatus(transit.MonitorStatus(C.GoString(value)))
+		hv.SetStatus(transit.MonitorStatus(goString(value)))
 	}
 }
 
@@ -484,7 +484,7 @@ func SetStatus(target C.uintptr_t, value *C.cchar_t) {
 func SetTag(target C.uintptr_t, key, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetTag(string, string) }); ok {
-		hv.SetTag(C.GoString(key), C.GoString(value))
+		hv.SetTag(goString(key), goString(value))
 	}
 }
 
@@ -494,11 +494,11 @@ func SetTag(target C.uintptr_t, key, value *C.cchar_t) {
 func SetType(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetType(transit.GroupType) }); ok {
-		hv.SetType(transit.GroupType(C.GoString(value)))
+		hv.SetType(transit.GroupType(goString(value)))
 		return
 	}
 	if hv, ok := h.Value().(interface{ SetType(transit.ResourceType) }); ok {
-		hv.SetType(transit.ResourceType(C.GoString(value)))
+		hv.SetType(transit.ResourceType(goString(value)))
 		return
 	}
 }
@@ -509,7 +509,7 @@ func SetType(target C.uintptr_t, value *C.cchar_t) {
 func SetUnit(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetUnit(transit.UnitType) }); ok {
-		hv.SetUnit(transit.UnitType(C.GoString(value)))
+		hv.SetUnit(transit.UnitType(goString(value)))
 	}
 }
 
@@ -549,7 +549,7 @@ func SetValueInt(target C.uintptr_t, value C.longlong) {
 func SetValueStr(target C.uintptr_t, value *C.cchar_t) {
 	h := cgo.Handle(target)
 	if hv, ok := h.Value().(interface{ SetValue(any) }); ok {
-		hv.SetValue(C.GoString(value))
+		hv.SetValue(goString(value))
 	}
 }
 
